@@ -515,6 +515,8 @@ body:not(.es) #work.gallery .card-desc[data-en],body.es #work.gallery .card-desc
  .hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center}
  .hero-photo-fade{display:block;background:linear-gradient(to bottom,rgba(245,244,242,.75) 0%,rgba(245,244,242,.35) 30%,rgba(245,244,242,0) 45%)}
  .hero-photo-fade-bottom{display:none}
+ .hero-bg-photo{top:var(--ph-off,0px);height:calc(100% - var(--ph-off,0px));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 48px);mask-image:linear-gradient(to bottom,transparent 0,#000 48px)}
+ #hero{background:#D4CFC9}
  .hero-content{display:flex;flex-direction:column;min-height:100svh;max-width:none;padding:104px 18px 18px}
  .hero-eyebrow{margin-bottom:12px;color:var(--ink)}
  .hero-name{font-size:34px;margin-bottom:0}
@@ -941,10 +943,16 @@ const KB=[
   q:{en:'Does she code?',es:'¿Programa?'},
   a:{en:"She's learning HTML, CSS, JavaScript and React. Understanding the medium helps her design things that can actually be built.",
      es:'Está aprendiendo HTML, CSS, JavaScript y React. Entender el medio le ayuda a diseñar cosas que de verdad se pueden construir.'}},
- {id:'photo',k:['foto','photo','fotografia','photography','camara','camera','hobby','analog'],
+ {id:'other',chip:true,k:['otras habilidades','other skills','fuera','outside','beyond','ademas','else','hobbies','hobby','tiempo libre','free time','3d','render','visualiz','3ds max','corona','interiores','interiors','arquitectura','architecture'],
+  q:{en:'What else does she do?',es:'¿Qué más hace?'},
+  a:{en:'Before UX/UI, she was building worlds in 3D and capturing them through a lens. She does photorealistic 3D visualization for interiors and exteriors (3ds Max and Corona), and photography of architecture, landscapes and products. These skills still shape how she thinks about space, light, composition and atmosphere.',
+     es:'Antes del UX/UI, construía mundos en 3D y los capturaba a través de un lente. Hace visualización 3D fotorrealista de interiores y exteriores (3ds Max y Corona) y fotografía de arquitectura, paisaje y producto. Estas habilidades siguen marcando cómo piensa el espacio, la luz, la composición y la atmósfera.'},
+  more:{href:'other_skills.html',en:'See her other skills →',es:'Ver otras habilidades →'}},
+ {id:'photo',k:['foto','photo','fotografia','photography','camara','camera','lente','lens','sony'],
   q:{en:'Does she do photography?',es:'¿Hace fotografía?'},
-  a:{en:'Yes, photography is part of her craft, alongside 3D modeling. It shapes how she looks at details.',
-     es:'Sí, la fotografía es parte de su oficio, junto con el modelado 3D. Influye en cómo mira los detalles.'}},
+  a:{en:'Yes: architecture, landscapes and product photography, shot with a Sony a6600. For her, light is a language.',
+     es:'Sí: fotografía de arquitectura, paisaje y producto, con una Sony a6600. Para ella, la luz es un lenguaje.'},
+  more:{href:'other_skills.html',en:'See the photos →',es:'Ver las fotos →'}},
  {id:'concert',k:['concert','plaza','eventos','events','tickets','qr','validador'],
   q:{en:'Concert Plaza',es:'Concert Plaza'},
   a:{en:'A mobile app for ticket validators at live events, designed for high pressure, limited connectivity and instant QR feedback (2024).',
@@ -994,6 +1002,14 @@ const orig=window.setLang;if(typeof orig==='function'){window.setLang=function(x
 renderChips(true);
 }
 
+</script>
+<script>
+{const hero=document.getElementById('hero'),img=hero&&hero.querySelector('.hero-bg-photo'),t=hero&&hero.querySelector('.hero-name');
+const TOP=0.31,GAP=32;
+function fit(){if(!img||!t)return;if(window.innerWidth>820){hero.style.removeProperty('--ph-off');return}
+ hero.style.setProperty('--ph-off','0px');const H=hero.clientHeight,tb=t.getBoundingClientRect().bottom-hero.getBoundingClientRect().top;
+ const off=Math.max(0,(tb+GAP-TOP*H)/(1-TOP));hero.style.setProperty('--ph-off',Math.round(off)+'px')}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,1200);fit();}
 </script>
 </body>
 </html>
