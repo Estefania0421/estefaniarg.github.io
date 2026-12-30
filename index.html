@@ -483,6 +483,51 @@ body:not(.es) #work.gallery .card-desc[data-en],body.es #work.gallery .card-desc
 .walker{position:absolute;left:0;bottom:5vh;will-change:transform;height:min(46vh,420px);aspect-ratio:360/560;background-size:contain;background-repeat:no-repeat;background-position:bottom center;z-index:4;pointer-events:none;transform-origin:50% 100%}
 @media (max-width:820px){.walker{display:none}}
 @media (prefers-reduced-motion:reduce){.walker{display:none}}
+
+/* === HERO CON CHAT (vidrio) === */
+#hero{justify-content:flex-start;padding-top:clamp(130px,22vh,210px)}
+.hero-content{max-width:600px}
+.hero-name{margin-bottom:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chat-glass{width:min(520px,100%);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 20px 50px -24px rgba(28,27,25,.35),inset 0 1px 0 rgba(255,255,255,.8);padding:14px;opacity:0;animation:up .8s ease .6s forwards}
+.chat-head{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 6px 10px}
+.chat-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.chat-thread{position:relative;display:flex;flex-direction:column;gap:8px;max-height:min(230px,30vh);overflow-y:auto;padding:2px 4px 8px;scrollbar-width:thin}
+.msg{max-width:86%;padding:10px 14px;font-size:14px;font-weight:300;line-height:1.6;border-radius:16px;animation:askIn .35s ease both}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.78);color:var(--ink);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:5px}
+.msg a{color:inherit;text-underline-offset:3px}
+.ask-more{display:block;width:fit-content;margin-top:8px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.dots{display:inline-flex;gap:4px;padding:4px 0}.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px}
+.ask-chips button{border:1px solid rgba(28,27,25,.14);background:rgba(255,255,255,.55);border-radius:999px;padding:7px 12px;font:400 12.5px var(--sans);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.ask-chips button:hover{background:#fff;border-color:var(--accent)}
+.ask{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.8);border-radius:999px;padding:4px 4px 4px 16px;border:1px solid rgba(28,27,25,.08)}
+.ask:focus-within{border-color:var(--accent)}
+.ask input{flex:1;min-width:0;border:0;background:transparent;font:300 16px/1.4 var(--sans);color:var(--ink);padding:8px 0;outline:none}
+.ask input::placeholder{color:var(--muted)}
+.ask button{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font-size:17px;cursor:pointer;transition:background .2s}
+.ask button:hover{background:var(--accent)}
+@keyframes askIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+ #hero{min-height:100svh;padding:0}
+ .hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center}
+ .hero-photo-fade{display:block;background:linear-gradient(to bottom,rgba(245,244,242,.75) 0%,rgba(245,244,242,.35) 30%,rgba(245,244,242,0) 45%)}
+ .hero-photo-fade-bottom{display:none}
+ .hero-content{display:flex;flex-direction:column;min-height:100svh;max-width:none;padding:104px 18px 18px}
+ .hero-eyebrow{margin-bottom:12px;color:var(--ink)}
+ .hero-name{font-size:34px;margin-bottom:0}
+ .chat-glass{margin-top:auto;background:rgba(255,255,255,.38);padding:12px;border-radius:18px}
+ .chat-head,.chat-thread,.msg.greet{display:none}
+ .chat-glass{padding:10px}
+ .chat-glass.has-msgs .chat-thread{display:flex;height:min(240px,32svh);max-height:none;margin-bottom:4px}
+ .msg{font-size:14px}
+ .ask-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:4px 12px 10px}
+ .ask-chips::-webkit-scrollbar{display:none}
+ .ask-chips button{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}.dots i{animation:none}}
 </style>
 </head>
 <body>
@@ -535,34 +580,25 @@ body:not(.es) #work.gallery .card-desc[data-en],body.es #work.gallery .card-desc
 <img src="img/hero_gallery.jpg" alt="" class="hero-bg-photo">
 <div class="hero-photo-fade"></div>
 <div class="hero-photo-fade-bottom"></div>
-<div class="hang-card" id="hangCard">
-  <div class="hang-string"></div><div class="hang-clip"></div>
-  <div class="hang-polaroid">
-    <button class="hang-close" onclick="closeShot()" aria-label="Cerrar foto">✕</button>
-    <div class="hang-photo"><img src="img/portfolio_03_estefan_a_reyes_garc_s.jpg" alt=""></div>
-    <p class="hang-name">Estefanía Reyes Garcés</p>
-    <p class="hang-role">Product Designer</p>
-  </div>
-</div>
 
   <div class="hero-content">
     <p class="hero-eyebrow">
-      <span data-en>UX/UI Designer — Colombia</span>
-      <span data-es>Diseñadora UX/UI — Colombia</span>
+      <span data-en>Product Designer — Colombia</span>
+      <span data-es>Diseñadora de Producto — Colombia</span>
     </p>
     <h1 class="hero-name">
       <span data-en>Designing from the<br><em>human side</em> of things.</span>
       <span data-es>Diseño desde el lado<br><em>humano</em> de las cosas.</span>
     </h1>
-    <p class="hero-bio">
-      <span data-en>I'm Estefanía, a UX/UI designer with roots in industrial design and eyes on the intersection of human experience and AI. I build systems that feel inevitable.</span>
-      <span data-es>Soy Estefanía, diseñadora UX/UI con raíces en diseño industrial y mirada en la intersección entre experiencia humana e IA. Creo sistemas que se sienten inevitables.</span>
-    </p>
-    <div class="hero-actions">
-      <a href="#work" class="btn-p" data-en>View my work</a>
-      <a href="#work" class="btn-p" data-es>Ver proyectos</a>
-      <a href="#about" class="btn-g" data-en>About me →</a>
-      <a href="#about" class="btn-g" data-es>Sobre mí →</a>
+    <div class="chat-glass">
+      <div class="chat-head"><span class="chat-dot"></span><span data-en>Museum guide</span><span data-es>Guía del museo</span></div>
+      <div class="chat-thread" id="askAnswer" aria-live="polite"></div>
+      <div class="ask-chips" id="askChips"></div>
+      <form class="ask" id="askForm" autocomplete="off">
+        <label class="sr" for="askInput"><span data-en>Ask about Estefanía</span><span data-es>Pregunta sobre Estefanía</span></label>
+        <input id="askInput" type="text" maxlength="160" data-ph-en="Ask about Estefanía" data-ph-es="Pregunta sobre Estefanía">
+        <button type="submit" aria-label="Send">→</button>
+      </form>
     </div>
   </div>
 
@@ -824,27 +860,7 @@ function toggleMenu() {
 
 </script>
 
-<div class="shot-flash" id="shotFlash"></div>
-<script>
-function shutterSound(){try{const a=new (window.AudioContext||window.webkitAudioContext)();
-[[0,2600,.8],[.09,1700,.5]].forEach(([t,fq,v])=>{const n=Math.floor(a.sampleRate*.06),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
-for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/n,3);
-const src=a.createBufferSource();src.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;const g=a.createGain();g.gain.value=v;
-src.connect(f).connect(g).connect(a.destination);src.start(a.currentTime+t)})}catch(e){}}
-function placeShot(){const c=document.getElementById('hangCard'),im=document.querySelector('.hero-bg-photo'),hero=document.getElementById('hero'),nav=document.querySelector('nav');if(!c||!im||!hero)return;
-if(window.innerWidth>820){c.style.top='';c.style.width='';return;}
-const h=hero.getBoundingClientRect(),r=im.getBoundingClientRect(),nb=nav?nav.getBoundingClientRect().bottom:0;
-const bodyTop=Math.max(r.top+24,nb+18);const avail=r.bottom-bodyTop-12;
-const w=Math.max(96,Math.min(140,window.innerWidth*0.34,(avail-88)/1.25+16));
-c.style.width=w+'px';c.style.top=(bodyTop-h.top-94)+'px';}
-window.addEventListener('resize',placeShot);
-function takeShot(){placeShot();const fl=document.getElementById('shotFlash'),c=document.getElementById('hangCard');
-fl.classList.remove('go');c.classList.remove('in','dev','out');void c.offsetWidth;
-shutterSound();fl.classList.add('go');
-setTimeout(()=>{c.classList.add('in');setTimeout(()=>c.classList.add('dev'),1000)},450)}
-function closeShot(){document.getElementById('hangCard').classList.add('out')}
-window.addEventListener('load',()=>setTimeout(takeShot,400));
-</script>
+
 <script>
 {const sec=document.getElementById('work'),stk=sec.querySelector('.wall-sticky'),tr=sec.querySelector('.grid');
 const desk=()=>window.innerWidth>820;
@@ -884,6 +900,100 @@ function tick(t){const dt=Math.min(50,t-(last||t));last=t;
   wk.style.transform='translateX('+(x-half())+'px) scaleX('+facing+')'}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);}}
+</script>
+<script>
+{
+const KB=[
+ {id:'who',chip:true,k:['quien','who','eres','are you','is she','es ella','about','sobre ti','presentate','yourself','estefania','background','perfil'],
+  q:{en:'Who is Estefanía?',es:'¿Quién es Estefanía?'},
+  a:{en:'Estefanía Reyes Garcés is a Product Designer from Colombia with roots in industrial design. She started designing things you could hold (products, renders, spaces) and today brings that same instinct to digital products at Applus LATAM.',
+     es:'Estefanía Reyes Garcés es diseñadora de producto en Colombia, con raíces en diseño industrial. Empezó diseñando cosas que se podían tocar (productos, renders, espacios) y hoy lleva ese mismo instinto a productos digitales en Applus LATAM.'},
+  more:{href:'#about',en:'More about her →',es:'Más sobre ella →'}},
+{id:'what',chip:true,k:['que hace','what does she do','what does she','a que se dedica','dedica','trabaja','work','donde','where','empresa','company','rol','role','cargo','tipo de disenadora','kind of designer','product designer','disenadora'],
+  q:{en:'What does she do?',es:'¿A qué se dedica?'},
+  a:{en:'She designs digital products end to end: research, definition, prototyping and follow-up until the product reaches its users. Today she does it at Applus LATAM, a global inspection and certification company, where she also coordinates projects.',
+     es:'Diseña productos digitales de principio a fin: investiga, define, prototipa y acompaña el desarrollo hasta que el producto llega a sus usuarios. Hoy lo hace en Applus LATAM, una empresa global de inspección y certificación, donde también coordina proyectos.'},
+  more:{href:'#about',en:'More about her →',es:'Más sobre ella →'}},
+ {id:'applus',k:['applus','asset','activos','cv platform','geotecn','geotechnical'],
+  q:{en:'What does she do at Applus?',es:'¿Qué hace en Applus?'},
+  a:{en:"At Applus LATAM she works on three professional projects: asset management, an AI-powered CV platform and geotechnical report automation. She does UX/UI design, prototyping, QA and project coordination, and stays with each project from the moment it's an unsolved problem until it's in the hands of the end user.",
+     es:'En Applus LATAM trabaja en tres proyectos profesionales: gestión de activos, una plataforma de CVs con IA y automatización de reportes geotécnicos. Hace diseño UX/UI, prototipado, QA y coordinación de proyectos, y acompaña cada uno desde que es un problema sin resolver hasta que está en manos del usuario final.'},
+  more:{href:'#work',en:'See the projects →',es:'Ver proyectos →'}},
+ {id:'projects',chip:true,k:['proyectos','projects','portfolio work','trabajos','obras','que has hecho','what have you','casos','case studies'],
+  q:{en:'What projects can I see?',es:'¿Qué proyectos puedo ver?'},
+  a:{en:'Six, hanging in the next room: Applus LATAM (professional work), this portfolio, Concert Plaza (mobile app for live events), Less Load (AR and cognitive load research), CLOOP (a kit that turns hand-washing into play) and Elastic Ball (a physical activation device).',
+     es:'Seis, colgados en la siguiente sala: Applus LATAM (trabajo profesional), este portafolio, Concert Plaza (app móvil para eventos en vivo), Less Load (investigación en realidad aumentada y carga cognitiva), CLOOP (un kit que convierte el lavado de manos en juego) y Elastic Ball (un dispositivo de activación física).'},
+  more:{href:'#work',en:'Walk into the room →',es:'Entrar a la sala →'}},
+ {id:'available',chip:true,k:['disponible','available','contratar','hire','open to work','trabajo','job','oportunidad','opportunit','colabor','freelance','contacto','contact','email','correo','linkedin','hablar','talk'],
+  q:{en:'How can I contact her?',es:'¿Cómo la contacto?'},
+  a:{en:'She\'s open to work, collaborations and conversations about design, interaction and AI. You can write to her at <a href="mailto:estefaniareyesgarces@gmail.com">estefaniareyesgarces@gmail.com</a> or find her on <a href="https://www.linkedin.com/in/estefaniareyesdiseno/" target="_blank" rel="noopener">LinkedIn</a>.',
+     es:'Está abierta a trabajo, colaboraciones y conversaciones sobre diseño, interacción e IA. Puedes escribirle a <a href="mailto:estefaniareyesgarces@gmail.com">estefaniareyesgarces@gmail.com</a> o encontrarla en <a href="https://www.linkedin.com/in/estefaniareyesdiseno/" target="_blank" rel="noopener">LinkedIn</a>.'},
+  more:{href:'#contact',en:'Contact →',es:'Contacto →'}},
+ {id:'how',k:['como trabajas','how do you work','proceso','process','metodo','approach','enfoque','filosofia','philosophy'],
+  q:{en:'How does she work?',es:'¿Cómo trabaja?'},
+  a:{en:"Industrial design taught her that good design disappears: the user never notices it's there. She stays with a project from the problem to the end user, so the interface she hands off has already survived real requirements, real deadlines and real users. She also works collaboratively with AI to sharpen her process.",
+     es:'El diseño industrial le enseñó que el buen diseño desaparece: el usuario nunca nota que está ahí. Acompaña el proyecto desde el problema hasta el usuario final, así que la interfaz que entrega ya sobrevivió a requisitos, plazos y usuarios reales. También trabaja de forma colaborativa con la IA para optimizar sus procesos.'}},
+ {id:'skills',k:['herramientas','tools','skills','habilidades','figma','software','stack','sabes','know'],
+  q:{en:'What tools does she use?',es:'¿Qué herramientas usa?'},
+  a:{en:'Design: Figma, user research, wireframing, prototyping, usability testing and design systems. Craft: 3D modeling, photography, 3ds Max, Adobe Suite and Webflow. And she\'s learning HTML, CSS, JavaScript and React.',
+     es:'Diseño: Figma, user research, wireframing, prototipado, pruebas de usabilidad y design systems. Craft: modelado 3D, fotografía, 3ds Max, Adobe Suite y Webflow. Y está aprendiendo HTML, CSS, JavaScript y React.'}},
+ {id:'code',k:['codigo','code','programar','programming','developer','desarrolla','html','react','javascript'],
+  q:{en:'Does she code?',es:'¿Programa?'},
+  a:{en:"She's learning HTML, CSS, JavaScript and React. Understanding the medium helps her design things that can actually be built.",
+     es:'Está aprendiendo HTML, CSS, JavaScript y React. Entender el medio le ayuda a diseñar cosas que de verdad se pueden construir.'}},
+ {id:'photo',k:['foto','photo','fotografia','photography','camara','camera','hobby','analog'],
+  q:{en:'Does she do photography?',es:'¿Hace fotografía?'},
+  a:{en:'Yes, photography is part of her craft, alongside 3D modeling. It shapes how she looks at details.',
+     es:'Sí, la fotografía es parte de su oficio, junto con el modelado 3D. Influye en cómo mira los detalles.'}},
+ {id:'concert',k:['concert','plaza','eventos','events','tickets','qr','validador'],
+  q:{en:'Concert Plaza',es:'Concert Plaza'},
+  a:{en:'A mobile app for ticket validators at live events, designed for high pressure, limited connectivity and instant QR feedback (2024).',
+     es:'Una app móvil para técnicos validadores en eventos en vivo, diseñada para alta presión, conectividad limitada y retroalimentación QR instantánea (2024).'},
+  more:{href:'#work',en:'See it in the room →',es:'Verlo en la sala →'}},
+ {id:'less',k:['less load','lessload','realidad aumentada','augmented','ar ','eye tracking','carga cognitiva','cognitive','quirurgic','surgical','tesis','thesis'],
+  q:{en:'Less Load',es:'Less Load'},
+  a:{en:'AR interface guidelines for surgical training: cognitive load research using eye tracking, an experimental protocol, a systematic review and an educational app. Published with a DOI in 2021.',
+     es:'Guías de interfaz de realidad aumentada para entrenamiento quirúrgico: investigación de carga cognitiva con eye tracking, protocolo experimental, revisión sistemática y app educativa. Publicado con DOI en 2021.'},
+  more:{href:'#work',en:'See it in the room →',es:'Verlo en la sala →'}},
+ {id:'cloop',k:['cloop','manos','hand','washing','lavado','ninos','children','kids'],
+  q:{en:'CLOOP',es:'CLOOP'},
+  a:{en:'A tangible + digital kit that turns hand-washing into play for children aged 3 to 5: research, physical product, companion app and storytelling. Published at RAD 2021.',
+     es:'Un kit tangible + digital que convierte el lavado de manos en juego para niños de 3 a 5 años: research, producto físico, app y storytelling. Publicado en RAD 2021.'},
+  more:{href:'#work',en:'See it in the room →',es:'Verlo en la sala →'}},
+ {id:'ball',k:['elastic','ball','bola','pelota','bioenerg','ejercicio','exercise'],
+  q:{en:'Elastic Ball',es:'Elastic Ball'},
+  a:{en:'A physical activation device for morning routines that combines elastic resistance, exercise weight and sensory texture. Validated with a 20% heart rate increase across 25 users.',
+     es:'Un dispositivo de activación física para rutinas matutinas que combina resistencia elástica, peso de ejercicio y textura sensorial. Validado con un 20% de aumento en la frecuencia cardíaca en 25 usuarios.'},
+  more:{href:'#work',en:'See it in the room →',es:'Verlo en la sala →'}},
+ {id:'portfolio',k:['portafolio','portfolio','este sitio','this site','museo','museum','galeria','gallery','muneca','walker'],
+  q:{en:'This portfolio',es:'Este portafolio'},
+  a:{en:'The portfolio itself is a case study: a small museum of the things she\'s loved. She designed the narrative, the visual identity and the gallery experience.',
+     es:'El portafolio mismo es un case study: un pequeño museo de las cosas que ha amado. Diseñó la narrativa, la identidad visual y la experiencia de galería.'}}
+];
+const FALLBACK={en:'That one isn\'t in the collection yet. Write to Estefanía at <a href="mailto:estefaniareyesgarces@gmail.com">estefaniareyesgarces@gmail.com</a> and she\'ll answer you herself.',
+                es:'Esa pregunta todavía no está en la colección. Escríbele a Estefanía a <a href="mailto:estefaniareyesgarces@gmail.com">estefaniareyesgarces@gmail.com</a> y ella te responde.'};
+const L=()=>document.body.classList.contains('es')?'es':'en';
+const norm=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:]/g,' ')+' ';
+const form=document.getElementById('askForm'),inp=document.getElementById('askInput'),chips=document.getElementById('askChips'),out=document.getElementById('askAnswer');
+const GREET={en:"Hi, I'm the guide of this museum. Ask me anything about Estefanía and her work.",es:'Hola, soy la guía de este museo. Pregúntame lo que quieras sobre Estefanía y su trabajo.'};
+function find(text){const t=norm(text);let best=null,score=0;
+ KB.forEach(e=>{let s=0;e.k.forEach(k=>{if(t.includes(norm(k).trim()))s+=k.length});if(s>score){score=s;best=e}});return best}
+function msg(who,html,isText){const d=document.createElement('div');d.className='msg '+who;if(isText)d.textContent=html;else d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
+let busy=false;
+function ask(text,entry){if(busy)return;busy=true;const l=L();const mine=msg('me',text,true);out.parentElement.classList.add('has-msgs');
+ const t=msg('bot','<span class="dots"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{const e=entry===undefined?find(text):entry;
+  t.innerHTML=(e?e.a[l]:FALLBACK[l])+(e&&e.more?`<a class="ask-more" href="${e.more.href}">${e.more[l]}</a>`:'');
+  out.scrollTop=Math.max(0,mine.offsetTop-4);busy=false},650)}
+function renderChips(reset){const l=L();chips.innerHTML='';
+ KB.filter(e=>e.chip).forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.q[l];b.onclick=()=>ask(e.q[l],e);chips.appendChild(b)});
+ inp.placeholder=inp.dataset['ph'+(l==='es'?'Es':'En')];
+ if(reset){out.innerHTML='';msg('bot',GREET[l]).classList.add('greet');out.parentElement.classList.remove('has-msgs')}}
+form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}ask(v);inp.value=''});
+const orig=window.setLang;if(typeof orig==='function'){window.setLang=function(x){orig(x);renderChips(true)}}
+renderChips(true);
+}
+
 </script>
 </body>
 </html>
